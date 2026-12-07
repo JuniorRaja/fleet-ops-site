@@ -5,7 +5,7 @@
 ## Product
 
 - Track vehicle papers: fitness certificate, insurance, Pollution Under Control (PUC), permit, national permit, registration certificate (RC), road tax, and driver licence. Warning days are set per paper.
-- Paper alerts by email every morning at 8 am, and by WhatsApp. An expired paper stops the trip until the owner approves it, with a reason and a day limit.
+- Paper alerts by email every morning at 8 am, and by WhatsApp. Owner report by email every Monday at 8 am with profit, unbilled trips, expiring papers, workshop and odd diesel fills. An expired paper stops the trip until the owner approves it, with a reason and a day limit.
 - Manage trips, trip profit and cost per km, diesel mileage checks, driver attendance and pay, service reminders, and tyres.
 - Tally export and 14 ready reports in Excel or PDF. VAHAN RC check, e-challan check, and FASTag statement import. Vehicles are loaded from your Excel sheet.
 - Role-based views are described for owners, transport in-charges, and accountants.

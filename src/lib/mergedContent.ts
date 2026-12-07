@@ -32,7 +32,7 @@ export const more = {
     { name: "Works on your phone", picture: "phone", body: "Use Fleet OPS in your phone browser. Nothing needs installing.", size: "phone" },
     { name: "Tyres", picture: "tyres", body: "Stock, fit, rotate, retread and scrap. A tyre diagram and cost per km for each tyre.", size: "base" },
     { name: "Service and workshop", picture: "service", body: "Service reminders by km or days. Garage bill copy and days off road for every vehicle.", size: "wide" },
-    { name: "WhatsApp and email alerts", picture: "alert", body: "Paper alert every morning at 8 am. It goes to the owner as the date gets close.", size: "wide" },
+    { name: "WhatsApp and email alerts", picture: "alert", body: "Paper alert every morning at 8 am, sent to the owner as the date gets close. Owner report every Monday at 8 am: profit, unbilled trips and odd diesel fills.", size: "wide" },
     { name: "Your data, kept apart", picture: "log", body: "Your records are kept apart from every other company. Every money change is logged with who and why.", size: "wide" },
   ] satisfies Tile[],
   alsoTitle: "Also in Fleet OPS",
