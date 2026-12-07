@@ -109,7 +109,7 @@ function MatrixPanel() {
   );
 }
 
-const CAPTION = "Expired paper? The trip stops. Only the owner can approve it, with a reason and a day limit.";
+const CAPTION = "Expired fitness, insurance or permit? The trip stops until the owner approves it, with a reason and a day limit.";
 
 export function PapersToMatrix() {
   const { pin } = useMotion();

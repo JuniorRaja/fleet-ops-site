@@ -2,11 +2,17 @@ import { Button } from "@/components/ui/Button";
 import { DemoDispatch } from "@/components/DemoDispatch";
 import { DemoMatrix } from "@/components/DemoMatrix";
 import { DemoOneSave } from "@/components/DemoOneSave";
+import { DemoProfit } from "@/components/DemoProfit";
 import { Logo } from "@/components/ui/Logo";
 import { MotionProvider } from "@/lib/motion";
 import { useSectionViews } from "@/lib/analytics";
 
-const SECTIONS = { demo_matrix: "#demo-matrix", demo_dispatch: "#demo-dispatch", demo_save: "#demo-save" };
+const SECTIONS = {
+  demo_matrix: "#demo-matrix",
+  demo_dispatch: "#demo-dispatch",
+  demo_save: "#demo-save",
+  demo_profit: "#demo-profit",
+};
 
 function SectionViews() {
   useSectionViews(SECTIONS);
@@ -35,13 +41,14 @@ export default function DemoApp() {
               <p className="eyebrow text-brand">Interactive demo</p>
               <h1 className="display mt-4 max-w-4xl text-[clamp(3rem,8vw,7rem)]">See the work before you book.</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
-                Use example data to inspect papers, decide dispatch, and save one trip across three books.
+                Use example data to inspect papers, decide dispatch, save one trip across three books, and check a trip’s profit.
               </p>
             </div>
           </section>
           <DemoMatrix />
           <DemoDispatch />
           <DemoOneSave />
+          <DemoProfit />
         </main>
 
         <footer className="border-t border-ink/10 bg-ink px-5 py-10 text-center text-paper sm:px-8">

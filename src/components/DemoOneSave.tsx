@@ -152,9 +152,9 @@ export function DemoOneSave() {
   ];
 
   return (
-    <section id="demo-save" aria-labelledby="d3-title" className="relative bg-paper pb-24 pt-24 sm:pb-32 sm:pt-32">
+    <section id="demo-save" aria-labelledby="d3-title" className="relative bg-paper pb-10 pt-24 sm:pt-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <DemoHead id="d3-title" tag="Try it · Demo 3 of 3" title="One save. Three books.">
+        <DemoHead id="d3-title" tag="Try it · Demo 3 of 4" title="One save. Three books.">
           Edit the example trip sheet, flip between container and general cargo, then press Save and close.
         </DemoHead>
 

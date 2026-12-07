@@ -12,6 +12,8 @@ import { PapersToMatrix } from "@/components/PapersToMatrix";
 import { TripSheetPaper } from "@/components/TripSheetPaper";
 import { Roles } from "@/components/Roles";
 import { More } from "@/components/More";
+import { MoneyLeaks } from "@/components/MoneyLeaks";
+import { WhyFleetOps } from "@/components/WhyFleetOps";
 import { Testimonials } from "@/components/Testimonials";
 import { Pricing } from "@/components/Pricing";
 import { Honest } from "@/components/Honest";
@@ -45,8 +47,10 @@ function useSmoothScroll(enabled: boolean) {
 const SECTIONS = {
   matrix: "#matrix-scene",
   trip_sheet: "#trip-sheet",
+  money: "#money",
   roles: "#roles",
   features: "#features",
+  why: "#why",
   owners: "#testimonials",
   pricing: "#pricing",
   faq: "#faq",
@@ -83,8 +87,10 @@ function Page() {
         <Manifesto />
         <PapersToMatrix />
         <TripSheetPaper />
+        <MoneyLeaks />
         <Roles />
         <More />
+        <WhyFleetOps />
         <Testimonials />
         <Pricing />
         <Honest />

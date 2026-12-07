@@ -1,4 +1,8 @@
+/** The six vehicle papers shown in the home page scenes. */
 export type DocId = "fitness" | "insurance" | "puc" | "permit" | "rc" | "tax";
+/** Papers only the demo matrix shows: national permit (goods vehicles only) and the driver's licence. */
+export type ExtraDocId = "npermit" | "licence";
+export type AnyDocId = DocId | ExtraDocId;
 export type Status = "valid" | "expiring" | "pending" | "expired";
 
 /** Sample records keep their relative status as the calendar moves. */
@@ -6,13 +10,18 @@ const REFERENCE_DATE = "2026-10-13";
 
 export const DOC_ORDER: DocId[] = ["fitness", "insurance", "puc", "permit", "rc", "tax"];
 
-export const DOC_META: Record<DocId, { short: string; abbr: string; title: string; lead: number }> = {
+/** Every paper in the demo matrix, from FC to licence. */
+export const DEMO_ORDER: AnyDocId[] = [...DOC_ORDER, "npermit", "licence"];
+
+export const DOC_META: Record<AnyDocId, { short: string; abbr: string; title: string; lead: number }> = {
   fitness: { short: "Fitness", abbr: "Fit.", title: "Fitness certificate", lead: 30 },
   insurance: { short: "Insurance", abbr: "Ins.", title: "Insurance policy", lead: 30 },
   puc: { short: "PUC", abbr: "PUC", title: "Pollution under control", lead: 15 },
   permit: { short: "Permit", abbr: "Perm.", title: "Goods permit", lead: 45 },
   rc: { short: "RC", abbr: "RC", title: "Registration certificate", lead: 30 },
   tax: { short: "Road tax", abbr: "Tax", title: "Road tax receipt", lead: 15 },
+  npermit: { short: "Nat. permit", abbr: "NP", title: "National permit", lead: 30 },
+  licence: { short: "Licence", abbr: "DL", title: "Driver licence", lead: 30 },
 };
 
 export interface DocEntry {
@@ -23,7 +32,9 @@ export interface DocEntry {
 export interface Vehicle {
   plate: string;
   kind: string;
-  docs: Record<DocId, DocEntry>;
+  driver: string;
+  /** A missing extra paper means the vehicle does not need it (buses have no national permit). */
+  docs: Record<DocId, DocEntry> & Partial<Record<ExtraDocId, DocEntry>>;
 }
 
 const d = (expiry: string, pending = false): DocEntry => ({ expiry, pending });
@@ -32,7 +43,10 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 AB 1201",
     kind: "Lorry · Tata Prima 4028",
+    driver: "Selvam K",
     docs: {
+      npermit: d("2027-05-10"),
+      licence: d("2028-03-01"),
       fitness: d("2027-03-05"),
       insurance: d("2026-11-14"),
       puc: d("2027-04-02"),
@@ -44,7 +58,10 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 CD 3307",
     kind: "Lorry · Ashok Leyland 3718",
+    driver: "Murugan R",
     docs: {
+      npermit: d("2026-11-02"),
+      licence: d("2029-07-18"),
       fitness: d("2026-10-20"),
       insurance: d("2027-09-21"),
       puc: d("2026-10-02"),
@@ -56,7 +73,10 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 EF 5520",
     kind: "Lorry · Eicher Pro 6049",
+    driver: "Ibrahim S",
     docs: {
+      npermit: d("2027-02-14"),
+      licence: d("2026-10-25"),
       fitness: d("2028-02-23"),
       insurance: d("2027-03-30"),
       puc: d("2027-04-22"),
@@ -68,7 +88,10 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 GH 7714",
     kind: "Lorry · BharatBenz 3523R",
+    driver: "Karthik V",
     docs: {
+      npermit: d("2027-06-30"),
+      licence: d("2030-01-01"),
       fitness: d("2028-02-23"),
       insurance: d("2026-10-11"),
       puc: d("2027-01-02"),
@@ -80,7 +103,9 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 JK 9021",
     kind: "Bus · Ashok Leyland Viking",
+    driver: "Anand P",
     docs: {
+      licence: d("2028-09-12"),
       fitness: d("2026-10-28"),
       insurance: d("2027-09-21"),
       puc: d("2027-07-01"),
@@ -92,7 +117,9 @@ const BASE_VEHICLES: Vehicle[] = [
   {
     plate: "TN 00 LM 4410",
     kind: "Bus · Tata Starbus",
+    driver: "Ravi M",
     docs: {
+      licence: d("2027-12-20"),
       fitness: d("2028-02-02"),
       insurance: d("2026-12-07"),
       puc: d("2027-01-02"),
@@ -132,8 +159,8 @@ export function createFleetSnapshot(today = isoToday()): { today: string; vehicl
     vehicles: BASE_VEHICLES.map((vehicle) => ({
       ...vehicle,
       docs: Object.fromEntries(
-        DOC_ORDER.map((id) => [id, { ...vehicle.docs[id], expiry: shiftDate(vehicle.docs[id].expiry, offset) }])
-      ) as Record<DocId, DocEntry>,
+        Object.entries(vehicle.docs).map(([id, entry]) => [id, { ...entry, expiry: shiftDate(entry.expiry, offset) }])
+      ) as Vehicle["docs"],
     })),
   };
 }
@@ -162,7 +189,7 @@ export function daysFrom(iso: string, today = TODAY): number {
   return Math.round((Date.UTC(y, m - 1, day) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 
-export function statusOf(type: DocId, e: DocEntry, today = TODAY): Status {
+export function statusOf(type: AnyDocId, e: DocEntry, today = TODAY): Status {
   if (e.pending) return "pending";
   const days = daysFrom(e.expiry, today);
   if (days < 0) return "expired";
@@ -170,7 +197,7 @@ export function statusOf(type: DocId, e: DocEntry, today = TODAY): Status {
   return "valid";
 }
 
-export function describe(type: DocId, e: DocEntry, today = TODAY): { headline: string; detail: string; status: Status } {
+export function describe(type: AnyDocId, e: DocEntry, today = TODAY): { headline: string; detail: string; status: Status } {
   const status = statusOf(type, e, today);
   const name = DOC_META[type].short;
   const days = daysFrom(e.expiry, today);

@@ -73,7 +73,7 @@ export function DemoDispatch() {
     available: "Free. Choose a driver and save the trip.",
     trip: "It cannot be sent on a second trip.",
     workshop: "Warning: in workshop. A written reason is required to dispatch.",
-    hold: "Expired paper. The trip stops. Only the owner can approve it.",
+    hold: "Insurance expired. The trip stops. Only the owner can approve it.",
   };
 
   const choose = (p: string) => {
@@ -153,9 +153,9 @@ export function DemoDispatch() {
   return (
     <section id="demo-dispatch" aria-labelledby="d2-title" className="relative bg-paper pb-10 pt-24 sm:pt-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <DemoHead id="d2-title" tag="Try it · Demo 2 of 3" title="Can this vehicle go today?">
-          Pick a vehicle. Fleet OPS tells you in one line. Expired paper? The trip stops. Only the owner can approve it,
-          with a reason and a day limit.
+        <DemoHead id="d2-title" tag="Try it · Demo 2 of 4" title="Can this vehicle go today?">
+          Pick a vehicle. Fleet OPS tells you in one line. Expired fitness, insurance or permit? The trip stops. Only the
+          owner can approve it, with a reason and a day limit.
         </DemoHead>
 
         <DemoFrame onReset={reset} announce={msg}>
@@ -241,7 +241,7 @@ export function DemoDispatch() {
                 <div role="alert" className="mt-4 flex items-start gap-3 rounded-xl border border-[#d92d2d]/40 bg-[#fde4e2] p-3.5 text-sm text-[#a4191a]">
                   <Icon name="lock" size={18} className="mt-0.5 shrink-0" />
                   <p>
-                    <strong>Expired paper. The trip stops.</strong> Only the owner can approve it, with a reason and a day
+                    <strong>Insurance expired. The trip stops.</strong> Only the owner can approve it, with a reason and a day
                     limit.
                   </p>
                 </div>
