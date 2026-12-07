@@ -15,7 +15,7 @@ Updated: 7 December 2026
 1. Done: demo actions and trip-sheet interactions are tracked. Events are listed in `src/lib/analytics.ts` call sites and `data-umami-event` attributes.
 2. Review Umami results after two weeks of representative traffic. Use `review/ANALYTICS-REVIEW.md`.
 3. Remove events that do not support a clear business decision.
-4. Planned as a separate task: send analytics through the site's own domain so ad blockers do not hide visits.
+4. Ad blockers: checked on 7 December 2026. None of the main lists block our Umami, so no proxy for now. Recheck every few months with `npm install --no-save @ghostery/adblocker && npm run check:adblock`. If it says BLOCKED, set up the first-party proxy on Vercel.
 
 ## Content waiting for approval
 

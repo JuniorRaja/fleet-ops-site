@@ -79,7 +79,7 @@ To drop an event, remove its `data-umami-event` attribute or `track(...)` call. 
 
 ## 5. Things that skew the numbers
 
-- **Ad blockers.** They stop the analytics script, so real numbers are higher. A first-party proxy fixes this. It is planned as a separate task.
+- **Ad blockers.** On 7 December 2026, none of the main block lists blocked our Umami. Some privacy browsers or strict settings may still stop it, so real numbers can be a little higher. To recheck, run `npm install --no-save @ghostery/adblocker && npm run check:adblock`.
 - **Your own visits.** On each of your browsers, open fleetops.in, open the browser console and run `localStorage.setItem('umami.disabled', 1)`. Umami then skips that browser.
 - **Bots.** Look for strange spikes from one country or one page.
 - **Local testing.** The script only counts visits on fleetops.in and www.fleetops.in. Preview and local test visits are not counted.

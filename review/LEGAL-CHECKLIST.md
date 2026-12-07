@@ -17,7 +17,7 @@ Tick each box when the lawyer has answered.
 - [ ] **How long we keep data.** The policy says "as long as needed." Do we need set periods? For example: after a customer leaves, after an account is closed, and for logs.
 - [ ] **Data breach.** What must we do if there is a breach? Who do we tell, and how fast? Check the DPDP breach rules and the CERT-In reporting rules.
 - [ ] **Website analytics.** We use self-hosted Umami. It sets no cookies. It records pages, sections seen, and clicks on contact, demo and menu links. Is the current text ("important website actions") enough?
-- [ ] **Possible future change.** We may send analytics through our own domain so ad blockers do not stop it. Does the policy need to change if we do that?
+- [ ] **Possible future change.** If ad blockers start blocking our analytics, we may send it through our own domain. Does the policy need to change if we do that?
 - [ ] **Language.** Do we need the policy in Tamil or another language if a user asks?
 
 ## B. Terms and conditions
