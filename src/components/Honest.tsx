@@ -25,7 +25,7 @@ export function Honest() {
             </li>
           ))}
         </ul>
-        <a href={questionHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-mono text-[0.6875rem] uppercase underline underline-offset-4 hover:text-ink/65">
+        <a href={questionHref} target="_blank" rel="noopener noreferrer" data-umami-event="question_whatsapp" data-umami-event-source="faq" className="mt-6 inline-block font-mono text-[0.6875rem] uppercase underline underline-offset-4 hover:text-ink/65">
           {honest.notsNote}
         </a>
       </div>

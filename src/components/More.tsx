@@ -144,7 +144,7 @@ function TileObject({ picture }: { picture: TilePicture }) {
 export function More() {
   const ref = useReveals<HTMLElement>();
   return (
-    <section ref={ref} aria-labelledby="more-title" className="bg-paper px-4 pb-24 pt-24 sm:px-6 sm:pt-32 md:px-[4vw] md:pb-40">
+    <section ref={ref} id="features" aria-labelledby="more-title" className="bg-paper px-4 pb-24 pt-24 sm:px-6 sm:pt-32 md:px-[4vw] md:pb-40">
       <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow text-ink/65">{more.eyebrow}</p>
@@ -165,7 +165,7 @@ export function More() {
               event.currentTarget.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
               event.currentTarget.style.setProperty("--my", `${event.clientY - bounds.top}px`);
             }}
-            className={`spot relative flex flex-col justify-between overflow-hidden rounded-[20px] p-6 ${SPAN[t.size]} ${t.size === 'phone' ? '' : 'pb-28'} ${t.size === 'phone' ? 'spot-brand bg-brand text-white md:flex-row md:items-end md:gap-6' : 'bg-white ring-1 ring-ink/8'}`}
+            className={`spot relative flex flex-col justify-between overflow-hidden rounded-[20px] p-6 ${SPAN[t.size]} ${t.size === 'phone' ? 'max-md:pb-44' : 'pb-28'} ${t.size === 'phone' ? 'spot-brand bg-brand text-white md:flex-row md:items-end md:gap-6' : 'bg-white ring-1 ring-ink/8'}`}
           >
             <div className="relative z-10 max-w-[24rem]">
               <span className={`eyebrow ${t.size === 'phone' ? 'text-white' : 'text-ink/70'}`}>0{i + 1}</span>
@@ -186,6 +186,19 @@ export function More() {
                 <Icon name="check" size={12} stroke={2.6} />
               </span>
               {item}
+            </li>
+          ))}
+          {more.soon.map((item) => (
+            <li key={item} className="flex gap-3 text-[0.9375rem] text-ink/80">
+              <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-ink/30 text-ink/70">
+                <Icon name="clock" size={12} stroke={2.2} />
+              </span>
+              <span>
+                {item}{" "}
+                <span className="ml-1 rounded-full bg-ink/8 px-2 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wide text-ink/70">
+                  Coming soon
+                </span>
+              </span>
             </li>
           ))}
         </ul>

@@ -11,6 +11,10 @@
 - Role-based views are described for owners, transport in-charges, and accountants.
 - Access the product at https://uat.fleetops.in/.
 
+## Coming soon
+
+- GST invoice.
+
 ## Limits
 
 - Fleet OPS does not provide GPS or live vehicle tracking, driver monitoring, a driver app, bus ticketing, government filing, or a full accounting package.

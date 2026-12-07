@@ -48,6 +48,7 @@ export const more = {
     "We load your vehicles from your Excel sheet",
     "Old records stay when a vehicle is sold or a driver leaves",
   ],
+  soon: ["GST invoice"],
 };
 
 export const honest = {

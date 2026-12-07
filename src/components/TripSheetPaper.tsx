@@ -57,7 +57,7 @@ function SheetFallback() {
       </div>
       <p className="mt-5 text-sm text-paper/55">
         The turning 3D sheet needs WebGL, which this browser could not start.{" "}
-        <a href="/demo.html#demo-save" className="font-semibold text-lime underline underline-offset-4">
+        <a href="/demo.html#demo-save" data-umami-event="demo_open" data-umami-event-source="trip_sheet_fallback" className="font-semibold text-lime underline underline-offset-4">
           Try the one-save demo instead
         </a>
         .
@@ -181,7 +181,7 @@ export function TripSheetPaper() {
               className="absolute inset-0 size-full border-0"
             />
           ) : (
-            <div className="absolute inset-0 grid place-items-center text-sm text-paper/45">Interactive trip sheet</div>
+            <div className="absolute inset-0 grid place-items-center text-sm text-paper/65">Interactive trip sheet</div>
           )}
         </div>
       </div>

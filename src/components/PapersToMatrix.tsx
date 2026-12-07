@@ -30,10 +30,10 @@ const COLS = "grid-cols-[92px_repeat(6,minmax(0,1fr))] sm:grid-cols-[190px_repea
 function HoldBadge() {
   return (
     <span
-      aria-label="Document hold"
       className="s4-badge mt-0.5 inline-flex items-center gap-1 rounded-full bg-[#fde4e2] px-2 py-1 text-[10px] font-semibold leading-none text-[#a4191a] sm:text-[11px]"
     >
       <Icon name="lock" size={11} aria-hidden="true" />
+      <span className="sr-only">Document hold</span>
       <span aria-hidden="true" className="sm:hidden">
         Hold
       </span>

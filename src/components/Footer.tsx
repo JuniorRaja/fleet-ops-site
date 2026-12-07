@@ -6,6 +6,7 @@ import { useMotion } from "@/lib/motion";
 import { APP_HREF, EMAIL_HREF, PH, PHONE_HREF, WHATSAPP_HREF } from "@/lib/config";
 import { cn } from "@/utils/cn";
 import { useSound } from "@/lib/sound";
+import { track } from "@/lib/analytics";
 import { gsap } from "@/lib/gsap";
 
 const PRODUCT = [
@@ -20,8 +21,10 @@ export function Footer() {
   const root = useRef<HTMLElement>(null);
   const { motion, setMotion, reducedPref } = useMotion();
   const { enabled: sound, setEnabled: setSound } = useSound();
-  const go = (id: string) => (e: MouseEvent) => {
+  const go = (id: string, source?: string) => (e: MouseEvent) => {
     e.preventDefault();
+    // Tracked here, not with data-umami-event: Umami re-navigates tracked links, which would cut the smooth scroll.
+    if (source) track("nav_click", { target: id, source });
     scrollToId(id);
   };
   const link = "inline-flex min-h-11 items-center rounded text-paper/75 transition-colors duration-200 hover:text-paper";
@@ -79,7 +82,7 @@ export function Footer() {
             <ul className="mt-5 grid gap-3 text-[15px]">
               {PRODUCT.map((p) => (
                 <li key={p.id}>
-                  <a href={`#${p.id}`} onClick={go(p.id)} className={link}>
+                  <a href={`#${p.id}`} onClick={go(p.id, "footer")} className={link}>
                     {p.label}
                   </a>
                 </li>
@@ -101,12 +104,12 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={PHONE_HREF} data-umami-event="contact_phone" data-uisfx="connect" data-uisfx-hover="focus" className={cn(link, "inline-flex items-center gap-2")}>
+                <a href={PHONE_HREF} data-umami-event="contact_phone" data-umami-event-source="footer" data-uisfx="connect" data-uisfx-hover="focus" className={cn(link, "inline-flex items-center gap-2")}>
                   {PH.phone}
                 </a>
               </li>
               <li>
-                <a href={APP_HREF} data-umami-event="open_app" data-uisfx="open" data-uisfx-hover="select" className={cn(link, "inline-flex items-center gap-2")}>
+                <a href={APP_HREF} data-umami-event="open_app" data-umami-event-source="footer" data-uisfx="open" data-uisfx-hover="select" className={cn(link, "inline-flex items-center gap-2")}>
                   <Icon name="arrow-up-right" size={17} /> Open the app · {PH.app}
                 </a>
               </li>

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { MotionProvider, useMotion } from "@/lib/motion";
+import { useSectionViews } from "@/lib/analytics";
 import { gsap, ScrollTrigger, smooth } from "@/lib/gsap";
 import { Cursor } from "@/components/Cursor";
 import { Navbar } from "@/components/Navbar";
@@ -41,9 +42,21 @@ function useSmoothScroll(enabled: boolean) {
   }, [enabled]);
 }
 
+const SECTIONS = {
+  matrix: "#matrix-scene",
+  trip_sheet: "#trip-sheet",
+  roles: "#roles",
+  features: "#features",
+  owners: "#testimonials",
+  pricing: "#pricing",
+  faq: "#faq",
+  final_cta: "#demo",
+};
+
 function Page() {
   const { pin } = useMotion();
   useSmoothScroll(pin);
+  useSectionViews(SECTIONS);
 
   // Re-measure pinned scenes once fonts and late layout settle.
   useEffect(() => {
