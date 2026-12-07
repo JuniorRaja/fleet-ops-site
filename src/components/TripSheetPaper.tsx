@@ -93,8 +93,18 @@ export function TripSheetPaper() {
   }, []);
 
   // No WebGL at all: never mount the iframe, go straight to the flat sheet.
+  // Checked when the browser is idle, so it stays out of the first paint. If the iframe
+  // mounts first anyway, the scene itself reports that it cannot run.
   useEffect(() => {
-    if (!hasWebGL()) setScene("fail");
+    const check = () => {
+      if (!hasWebGL()) setScene("fail");
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(check, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(check, 200);
+    return () => clearTimeout(id);
   }, []);
 
   // The scene reports back once it has rendered a frame, or when it cannot.
