@@ -52,7 +52,7 @@ function SheetFallback() {
       <div className="mt-7 rounded-2xl border border-lime/25 bg-white/[0.06] p-5">
         <p className="eyebrow text-lime">Trip closed</p>
         <p className="mt-2 text-sm leading-relaxed text-paper/75">
-          Trip, fuel log and driver account updated together. Signed by the driver.
+          Trip, fuel log and driver account updated together.
         </p>
       </div>
       <p className="mt-5 text-sm text-paper/55">
@@ -173,7 +173,7 @@ export function TripSheetPaper() {
           ) : showFrame ? (
             <iframe
               title="Interactive Fleet OPS trip sheet"
-              src="/effects/3d-paper.html?v=4"
+              src="/effects/3d-paper.html?v=5"
               sandbox="allow-scripts"
               loading="lazy"
               onLoad={() => setFrameLoaded(true)}

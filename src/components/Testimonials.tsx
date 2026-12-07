@@ -14,7 +14,7 @@ export function Testimonials() {
     <section id="testimonials" aria-labelledby="quotes-title" className="relative overflow-hidden bg-paper-deep/60 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <p className="eyebrow text-brand">Proven outcomes</p>
+          <p className="eyebrow text-brand">What owners say</p>
         </Reveal>
         <Reveal delay={60}>
           <h2 id="quotes-title" className="display mt-4 max-w-[16ch] text-[clamp(2.5rem,6vw,5.6rem)]">

@@ -95,8 +95,8 @@ export function Hero() {
             <Words text="Move your business" className="text-brand" /> <Words text="forward." />
           </h1>
           <p className="hero-fade mt-7 max-w-[560px] text-[17px] leading-relaxed text-ink/75 sm:text-lg">
-            Monitor documents, trips, fuel, maintenance and driver payments from one place. Get clear alerts, useful
-            reports and the information you need to make faster decisions.
+            Papers, trips, drivers and diesel. One screen for your transport office. Get clear alerts, trip profit and
+            the reports you need to make faster decisions.
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
@@ -109,7 +109,7 @@ export function Hero() {
             </Button>
           </div>
           <ul className="hero-fade mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-ink/75">
-            {["Real-time fleet status", "WhatsApp and email alerts", "Reports that help cut costs"].map((t) => (
+            {["Live vehicle board", "WhatsApp and email alerts", "Reports that help cut costs"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
                   <Icon name="check" size={12} stroke={2.6} />

@@ -109,7 +109,7 @@ function MatrixPanel() {
   );
 }
 
-const CAPTION = "On hold for papers. It goes out only with a written reason.";
+const CAPTION = "Expired paper? The trip stops. Only the owner can approve it, with a reason and a day limit.";
 
 export function PapersToMatrix() {
   const { pin } = useMotion();
@@ -238,7 +238,7 @@ export function PapersToMatrix() {
                 </h2>
               </div>
               <p className="max-w-[300px] pb-1 text-[15px] leading-relaxed text-ink/70">
-                See every vehicle and document status in one clear, real-time view.
+                Every paper, from FC to licence. Warning days you choose, per paper.
               </p>
             </div>
             <MatrixPanel />
@@ -295,12 +295,12 @@ export function PapersToMatrix() {
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink/70">
-            See every vehicle and document status in one clear, real-time view.
+            Every paper, from FC to licence. Warning days you choose, per paper.
           </p>
         </Reveal>
 
         <Reveal className="mt-10" data-asset="PAPER-DOC-SET-01">
-          <ul className="grid grid-cols-3 justify-items-center gap-y-6 sm:grid-cols-6" aria-label="The six papers">
+          <ul className="grid grid-cols-3 justify-items-center gap-y-6 sm:grid-cols-6" aria-label="Vehicle papers">
             {PAPER_DOCS.map((doc, i) => (
               <li
                 key={doc.id}

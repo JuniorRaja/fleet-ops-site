@@ -7,10 +7,10 @@ const REFERENCE_DATE = "2026-10-13";
 export const DOC_ORDER: DocId[] = ["fitness", "insurance", "puc", "permit", "rc", "tax"];
 
 export const DOC_META: Record<DocId, { short: string; abbr: string; title: string; lead: number }> = {
-  fitness: { short: "Fitness", abbr: "Fit.", title: "Fitness certificate", lead: 15 },
+  fitness: { short: "Fitness", abbr: "Fit.", title: "Fitness certificate", lead: 30 },
   insurance: { short: "Insurance", abbr: "Ins.", title: "Insurance policy", lead: 30 },
-  puc: { short: "PUC", abbr: "PUC", title: "Pollution under control", lead: 7 },
-  permit: { short: "Permit", abbr: "Perm.", title: "National permit", lead: 45 },
+  puc: { short: "PUC", abbr: "PUC", title: "Pollution under control", lead: 15 },
+  permit: { short: "Permit", abbr: "Perm.", title: "Goods permit", lead: 45 },
   rc: { short: "RC", abbr: "RC", title: "Registration certificate", lead: 30 },
   tax: { short: "Road tax", abbr: "Tax", title: "Road tax receipt", lead: 15 },
 };

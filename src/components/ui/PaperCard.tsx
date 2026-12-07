@@ -15,11 +15,11 @@ export interface PaperDoc {
 
 export const PAPER_DOCS: PaperDoc[] = [
   { id: "fitness", short: "Fitness", title: "Fitness Certificate", form: "Form 38", code: "PAPER-DOC-FIT-01", color: "#087a4d", valid: "03/27" },
-  { id: "insurance", short: "Insurance", title: "Insurance Policy", form: "Commercial vehicle", code: "PAPER-DOC-INS-01", color: "#3a45a8", valid: "11/26" },
+  { id: "insurance", short: "Insurance", title: "Insurance Policy", form: "Commercial vehicle", code: "PAPER-DOC-INS-01", color: "#3a45a8", valid: "11/27" },
   { id: "puc", short: "PUC", title: "Pollution Under Control", form: "Emission test", code: "PAPER-DOC-PUC-01", color: "#5d7a14", valid: "04/27" },
-  { id: "permit", short: "Permit", title: "National Permit", form: "Goods carriage", code: "PAPER-DOC-PER-01", color: "#a2501a", valid: "08/27" },
+  { id: "permit", short: "Permit", title: "Goods Permit", form: "Goods carriage", code: "PAPER-DOC-PER-01", color: "#a2501a", valid: "08/27" },
   { id: "rc", short: "RC", title: "Registration Certificate", form: "Form 23", code: "PAPER-DOC-RC-01", color: "#37465a", valid: "01/31" },
-  { id: "tax", short: "Road tax", title: "Road Tax Receipt", form: "State transport", code: "PAPER-DOC-TAX-01", color: "#7b2f66", valid: "12/26" },
+  { id: "tax", short: "Road tax", title: "Road Tax Receipt", form: "State transport", code: "PAPER-DOC-TAX-01", color: "#7b2f66", valid: "06/27" },
 ];
 
 /** A paper cutout. Fixed 148 × 196 so scenes can scale it precisely. */

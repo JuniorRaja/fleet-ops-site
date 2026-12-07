@@ -1,10 +1,12 @@
 export const PH = {
   whatsapp: "+91 78711 94171",
   email: "info@fleetops.in",
-  reply: "2 hours",
-  app: "app.fleetops.in",
+  reply: "5 hours",
+  app: "uat.fleetops.in",
   company: "VIDID Softech",
   phone: "+91 78711 94171",
+  onboarding: "₹3,999",
+  onboardingList: "₹4,999",
 } as const;
 
 export const WHATSAPP_NUMBER = "917871194171";
@@ -21,4 +23,4 @@ export const MAIL_BODY =
 export const EMAIL_HREF =
   "mailto:info@fleetops.in?subject=Fleet%20Ops%20demo%20request&body=" + encodeURIComponent(MAIL_BODY);
 
-export const APP_HREF = "https://app.fleetops.in";
+export const APP_HREF = "https://uat.fleetops.in";

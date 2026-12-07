@@ -69,8 +69,8 @@ export function Footer() {
               <Logo dark className="[&_span]:text-paper" />
             </a>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-paper/75">
-              Compliance and maintenance for fleet, truck and bus operators. No GPS, no tracking: just papers in order
-              and wheels on road.
+              Fleet management for transport companies. Papers, trips, drivers and diesel on one screen. No GPS, no
+              tracking.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col gap-5 border-t border-white/15 pt-6 text-sm text-paper/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {PH.company}. Fleet OPS is compliance and maintenance software. It does not track vehicles.
+            © 2026 {PH.company}. Fleet OPS is fleet management for transport companies. It does not track vehicles.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <a href="/privacy.html" className={cn(link, "font-semibold")}>Privacy</a>

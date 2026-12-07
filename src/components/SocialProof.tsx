@@ -6,16 +6,14 @@ const MANUFACTURERS = [
   { name: "BharatBenz", style: "font-display font-semibold" },
   { name: "Eicher", style: "font-mono font-bold tracking-tight" },
   { name: "Mahindra", style: "font-sans font-black tracking-tighter" },
-  { name: "Volvo Trucks", style: "font-display font-bold tracking-wide uppercase text-[0.82em]" },
-  { name: "Scania", style: "font-sans font-semibold" },
-  { name: "MAN", style: "font-display font-extrabold tracking-[0.12em]" },
+  { name: "Any make", style: "font-display font-bold tracking-wide uppercase text-[0.82em]" },
 ];
 
 const STATS = [
-  { n: "6", label: "papers tracked to expiry on every vehicle" },
+  { n: "8 am", label: "paper alert in your inbox every morning" },
   { n: "45", label: "days of warning on the permit, the longest lead time" },
   { n: "1", label: "save closes the trip, the fuel log and the driver account" },
-  { n: "0", label: "silent dispatches. Every override carries a name and a reason" },
+  { n: "0", label: "GPS boxes to fit. Nothing goes in your vehicles" },
 ];
 
 export function SocialProof() {
@@ -24,7 +22,7 @@ export function SocialProof() {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <Reveal>
           <h2 id="proof-title" className="eyebrow text-center text-ink/70">
-            Built for trucks and buses from leading manufacturers.
+            Works with any make of truck or bus.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-[15px] leading-relaxed text-ink/65">
             Built by people with over ten years of enterprise software experience.
@@ -32,7 +30,7 @@ export function SocialProof() {
         </Reveal>
       </div>
 
-      <div className="marquee-pause relative overflow-hidden pb-14" aria-label="Truck manufacturers">
+      <div className="marquee-pause relative overflow-hidden pb-14" aria-label="Works with any make">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-paper to-transparent sm:w-40" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-paper to-transparent sm:w-40" />
         <ul className="marquee-track flex items-center gap-14 pr-14 text-[26px] text-ink/60 sm:gap-20 sm:pr-20 sm:text-3xl">
