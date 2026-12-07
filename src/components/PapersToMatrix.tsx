@@ -30,10 +30,10 @@ const COLS = "grid-cols-[92px_repeat(6,minmax(0,1fr))] sm:grid-cols-[190px_repea
 function HoldBadge() {
   return (
     <span
-      aria-label="Document hold"
       className="s4-badge mt-0.5 inline-flex items-center gap-1 rounded-full bg-[#fde4e2] px-2 py-1 text-[10px] font-semibold leading-none text-[#a4191a] sm:text-[11px]"
     >
       <Icon name="lock" size={11} aria-hidden="true" />
+      <span className="sr-only">Document hold</span>
       <span aria-hidden="true" className="sm:hidden">
         Hold
       </span>
@@ -109,7 +109,7 @@ function MatrixPanel() {
   );
 }
 
-const CAPTION = "On hold for papers. It goes out only with a written reason.";
+const CAPTION = "Expired fitness, insurance or permit? The trip stops until the owner approves it, with a reason and a day limit.";
 
 export function PapersToMatrix() {
   const { pin } = useMotion();
@@ -238,7 +238,7 @@ export function PapersToMatrix() {
                 </h2>
               </div>
               <p className="max-w-[300px] pb-1 text-[15px] leading-relaxed text-ink/70">
-                See every vehicle and document status in one clear, real-time view.
+                Every paper, from FC to licence. Warning days you choose, per paper.
               </p>
             </div>
             <MatrixPanel />
@@ -295,12 +295,12 @@ export function PapersToMatrix() {
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink/70">
-            See every vehicle and document status in one clear, real-time view.
+            Every paper, from FC to licence. Warning days you choose, per paper.
           </p>
         </Reveal>
 
         <Reveal className="mt-10" data-asset="PAPER-DOC-SET-01">
-          <ul className="grid grid-cols-3 justify-items-center gap-y-6 sm:grid-cols-6" aria-label="The six papers">
+          <ul className="grid grid-cols-3 justify-items-center gap-y-6 sm:grid-cols-6" aria-label="Vehicle papers">
             {PAPER_DOCS.map((doc, i) => (
               <li
                 key={doc.id}

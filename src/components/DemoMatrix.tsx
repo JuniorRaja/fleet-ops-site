@@ -4,7 +4,7 @@ import { DemoFrame, DemoHead } from "@/components/ui/DemoFrame";
 import { STATUS_META, StatusChip, StatusDot } from "@/components/ui/StatusDot";
 import { Flip } from "@/lib/gsap";
 import { useMotion } from "@/lib/motion";
-import { DOC_META, DOC_ORDER, VEHICLES, describe, fmtShort, statusOf, type DocId, type Status } from "@/lib/fleet";
+import { DEMO_ORDER, DOC_META, VEHICLES, describe, fmtShort, statusOf, type AnyDocId, type Status, type Vehicle } from "@/lib/fleet";
 import { cn } from "@/utils/cn";
 
 type Filter = "all" | "expired" | "expiring" | "pending";
@@ -16,13 +16,15 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "pending", label: "Pending proof" },
 ];
 
-const COLS = "grid-cols-[84px_repeat(6,minmax(0,1fr))] sm:grid-cols-[180px_repeat(6,minmax(0,1fr))]";
-const TOTAL_PAPERS = VEHICLES.length * DOC_ORDER.length;
+const COLS = "grid-cols-[76px_repeat(8,minmax(0,1fr))] sm:grid-cols-[180px_repeat(8,minmax(0,1fr))]";
+const docOf = (v: Vehicle, d: AnyDocId) => v.docs[d as keyof Vehicle["docs"]];
+const TOTAL_PAPERS = VEHICLES.reduce((n, v) => n + DEMO_ORDER.filter((d) => docOf(v, d)).length, 0);
+const LEAD_LINE = DEMO_ORDER.map((d) => `${DOC_META[d].short} ${DOC_META[d].lead}`).join(" · ");
 
 export function DemoMatrix() {
   const { motion } = useMotion();
   const [filter, setFilter] = useState<Filter>("all");
-  const [sel, setSel] = useState<{ plate: string; doc: DocId } | null>(null);
+  const [sel, setSel] = useState<{ plate: string; doc: AnyDocId } | null>(null);
   const [msg, setMsg] = useState("");
   const opened = useRef(false);
   const flip = useRef<ReturnType<typeof Flip.getState> | null>(null);
@@ -30,8 +32,10 @@ export function DemoMatrix() {
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { all: TOTAL_PAPERS, expired: 0, expiring: 0, pending: 0 };
     VEHICLES.forEach((v) =>
-      DOC_ORDER.forEach((d) => {
-        const s = statusOf(d, v.docs[d]);
+      DEMO_ORDER.forEach((d) => {
+        const e = docOf(v, d);
+        if (!e) return;
+        const s = statusOf(d, e);
         if (s !== "valid") c[s]++;
       })
     );
@@ -41,7 +45,10 @@ export function DemoMatrix() {
   const matches = (plate: string, f: Filter) => {
     if (f === "all") return true;
     const v = VEHICLES.find((x) => x.plate === plate)!;
-    return DOC_ORDER.some((d) => statusOf(d, v.docs[d]) === f);
+    return DEMO_ORDER.some((d) => {
+      const e = docOf(v, d);
+      return !!e && statusOf(d, e) === f;
+    });
   };
 
   const onFilter = (f: Filter) => {
@@ -63,7 +70,8 @@ export function DemoMatrix() {
     );
     if (sel && f !== "all") {
       const v = VEHICLES.find((x) => x.plate === sel.plate)!;
-      if (statusOf(sel.doc, v.docs[sel.doc]) !== f) setSel(null);
+      const e = docOf(v, sel.doc);
+      if (!e || statusOf(sel.doc, e) !== f) setSel(null);
     }
   };
 
@@ -78,7 +86,7 @@ export function DemoMatrix() {
     }
   }, [filter]);
 
-  const select = (plate: string, doc: DocId) => {
+  const select = (plate: string, doc: AnyDocId) => {
     if (!opened.current) {
       opened.current = true;
       track("demo_paper_open", { doc });
@@ -90,7 +98,7 @@ export function DemoMatrix() {
     }
     setSel({ plate, doc });
     const v = VEHICLES.find((x) => x.plate === plate)!;
-    setMsg(`${plate}. ${describe(doc, v.docs[doc]).headline}.`);
+    setMsg(`${plate}. ${describe(doc, docOf(v, doc)!).headline}.`);
   };
 
   const reset = () => {
@@ -100,14 +108,15 @@ export function DemoMatrix() {
   };
 
   const selVehicle = sel ? VEHICLES.find((v) => v.plate === sel.plate)! : null;
-  const selInfo = sel && selVehicle ? describe(sel.doc, selVehicle.docs[sel.doc]) : null;
+  const selEntry = sel && selVehicle ? docOf(selVehicle, sel.doc) : undefined;
+  const selInfo = sel && selEntry ? describe(sel.doc, selEntry) : null;
 
   return (
     <section id="demo-matrix" aria-labelledby="d1-title" className="relative bg-paper pb-10 pt-24 sm:pt-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <DemoHead id="d1-title" tag="Try it · Demo 1 of 3" title="Tap a dot. See the paper.">
-          Six example vehicles, six papers each. Filter to what needs action, then open any dot to read its status.
-          Works with a mouse, a keyboard or a thumb.
+        <DemoHead id="d1-title" tag="Try it · Demo 1 of 4" title="Tap a dot. See the paper.">
+          Six example vehicles. Every paper, from FC to licence. Filter to what needs action, then open any dot to read
+          its status. Works with a mouse, a keyboard or a thumb.
         </DemoHead>
 
         <DemoFrame onReset={reset} announce={msg}>
@@ -141,18 +150,18 @@ export function DemoMatrix() {
 
           <div
             role="table"
-            aria-label="Compliance matrix, six vehicles by six papers"
+            aria-label="Compliance matrix, six vehicles by eight papers"
             className="overflow-hidden rounded-2xl border border-ink/10 bg-white"
           >
             <div role="row" className={`grid h-14 items-center border-b border-ink/10 bg-paper/50 ${COLS}`}>
               <div role="columnheader" className="eyebrow px-3 text-ink/65 sm:px-5">
                 Vehicle
               </div>
-              {DOC_ORDER.map((d) => (
+              {DEMO_ORDER.map((d) => (
                 <div
                   key={d}
                   role="columnheader"
-                  className="px-0.5 text-center text-[10px] font-semibold sm:text-[13px]"
+                  className="px-0.5 text-center text-[10px] font-semibold leading-tight sm:text-[13px]"
                   aria-label={DOC_META[d].title}
                 >
                   <span className="sm:hidden">{DOC_META[d].abbr}</span>
@@ -182,8 +191,17 @@ export function DemoMatrix() {
                     </p>
                     <p className="hidden truncate text-xs text-ink/60 sm:block">{v.kind}</p>
                   </div>
-                  {DOC_ORDER.map((d) => {
-                    const e = v.docs[d];
+                  {DEMO_ORDER.map((d) => {
+                    const e = docOf(v, d);
+                    if (!e) {
+                      return (
+                        <div key={d} role="cell" className="flex justify-center">
+                          <span className="text-sm text-ink/45" aria-label={`${DOC_META[d].title}: not needed for this vehicle`}>
+                            <span aria-hidden="true">—</span>
+                          </span>
+                        </div>
+                      );
+                    }
                     const st = statusOf(d, e);
                     const active = sel?.plate === v.plate && sel.doc === d;
                     const dim = filter !== "all" && st !== filter;
@@ -245,9 +263,13 @@ export function DemoMatrix() {
                   {STATUS_META[s].label}
                 </li>
               ))}
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="grid w-4 place-items-center text-ink/45">—</span>
+                Not needed
+              </li>
             </ul>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
-              Lead times · Fitness 15 · Insurance 30 · PUC 7 · Permit 45 · RC 30 · Road tax 15 days
+              Warning days · {LEAD_LINE} · you choose each one
             </p>
           </div>
         </DemoFrame>

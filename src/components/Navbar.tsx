@@ -5,13 +5,14 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { Icon } from "@/components/ui/Icons";
 import { scrollToId } from "@/lib/gsap";
 import { WHATSAPP_HREF } from "@/lib/config";
+import { track } from "@/lib/analytics";
 import { cn } from "@/utils/cn";
 
 const LINKS = [
   { id: "trip-sheet", label: "Trip sheet" },
   { id: "matrix-scene", label: "Matrix" },
   { id: "roles", label: "Roles" },
-  { id: "testimonials", label: "Stories" },
+  { id: "testimonials", label: "Owners" },
   { id: "pricing", label: "Pricing" },
   { id: "faq", label: "FAQ" },
 ];
@@ -46,9 +47,11 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const go = (id: string) => (e: MouseEvent) => {
+  const go = (id: string, source?: string) => (e: MouseEvent) => {
     e.preventDefault();
     setOpen(false);
+    // Tracked here, not with data-umami-event: Umami re-navigates tracked links, which would cut the smooth scroll.
+    if (source) track("nav_click", { target: id, source });
     scrollToId(id);
   };
 
@@ -76,7 +79,7 @@ export function Navbar() {
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
-                  onClick={go(l.id)}
+                  onClick={go(l.id, "navbar")}
                   data-uisfx-hover="hover"
                   className="rounded-full px-4 py-2 text-[14px] font-medium text-ink/75 transition-colors duration-200 hover:bg-ink/5 hover:text-ink"
                 >
@@ -112,7 +115,7 @@ export function Navbar() {
                 <li key={l.id}>
                   <a
                     href={`#${l.id}`}
-                    onClick={go(l.id)}
+                    onClick={go(l.id, "navbar_mobile")}
                     data-uisfx-hover="hover"
                     className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[17px] font-semibold hover:bg-ink/5"
                   >

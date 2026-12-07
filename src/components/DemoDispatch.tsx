@@ -30,7 +30,7 @@ const START: Veh[] = [
     plate: "TN 00 GH 7714",
     kind: "Lorry · BharatBenz 3523R",
     status: "hold",
-    note: `Put on hold by Ravi, ${fmtDate(demoDate(-1))}: insurance expired, renewal pending`,
+    note: `Insurance expired on ${fmtDate(demoDate(-1))}. Renewal pending.`,
   },
 ];
 
@@ -42,6 +42,7 @@ const UI: Record<VStatus, { label: string; dot: string; chip: string }> = {
 };
 
 const DRIVERS = ["Selvam K", "Murugan R", "Ibrahim S", "Karthik V"];
+const DAY_LIMITS = [1, 3, 7, 15];
 const ACTOR: Record<Role, string> = { incharge: "Ravi (Transport in-charge)", owner: "Owner" };
 
 const stamp = (n: number) => `${fmtDate(TODAY)}, 7:${String(Math.min(42 + n, 59)).padStart(2, "0")} AM`;
@@ -55,6 +56,7 @@ export function DemoDispatch() {
   const [driver, setDriver] = useState("");
   const [reason, setReason] = useState("");
   const [releaseReason, setReleaseReason] = useState("");
+  const [days, setDays] = useState(3);
   const [role, setRole] = useState<Role>("incharge");
   const [records, setRecords] = useState<Rec[]>([]);
   const [msg, setMsg] = useState("");
@@ -62,7 +64,7 @@ export function DemoDispatch() {
 
   const v = vehicles.find((x) => x.plate === plate)!;
   const actor = ACTOR[role];
-  const guarded = v.status === "hold" || v.status === "workshop";
+  const guarded = v.status === "workshop";
 
   const canSave =
     v.status === "available" ? driver !== "" : guarded ? reason.trim().length > 0 : false;
@@ -71,7 +73,7 @@ export function DemoDispatch() {
     available: "Free. Choose a driver and save the trip.",
     trip: "It cannot be sent on a second trip.",
     workshop: "Warning: in workshop. A written reason is required to dispatch.",
-    hold: "Warning: on document hold. A written reason is required to dispatch.",
+    hold: "Insurance expired. The trip stops. Only the owner can approve it.",
   };
 
   const choose = (p: string) => {
@@ -80,6 +82,7 @@ export function DemoDispatch() {
     setDriver("");
     setReason("");
     setReleaseReason("");
+    setDays(3);
     setMsg(`${p} selected. ${UI[next.status].label}. ${hint[next.status]}`);
   };
 
@@ -119,14 +122,20 @@ export function DemoDispatch() {
   const release = () => {
     if (role !== "owner" || !releaseReason.trim()) return;
     const id = records.length + 1;
+    const until = fmtDate(demoDate(days - 1));
     setRecords((r) => [
-      { id, plate, parts: ["Hold released by override", "Owner", stamp(records.length)], reason: releaseReason.trim() },
+      {
+        id,
+        plate,
+        parts: ["Approved on expired paper", "Owner", `${days} day${days === 1 ? "" : "s"}, till ${until}`, stamp(records.length)],
+        reason: releaseReason.trim(),
+      },
       ...r,
     ]);
-    track("demo_hold_release");
-    setStatus(plate, "available");
+    track("demo_hold_release", { days });
+    setStatus(plate, "available", `Owner approved trips on the expired insurance till ${until}.`);
     setReleaseReason("");
-    setMsg(`${plate} released from hold by the owner. It is now available.`);
+    setMsg(`${plate} approved by the owner for ${days} day${days === 1 ? "" : "s"}, till ${until}. It is now available.`);
   };
 
   const reset = () => {
@@ -135,6 +144,7 @@ export function DemoDispatch() {
     setDriver("");
     setReason("");
     setReleaseReason("");
+    setDays(3);
     setRole("incharge");
     setRecords([]);
     setMsg("Demo reset. TN 00 AB 1201 selected.");
@@ -143,8 +153,9 @@ export function DemoDispatch() {
   return (
     <section id="demo-dispatch" aria-labelledby="d2-title" className="relative bg-paper pb-10 pt-24 sm:pt-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <DemoHead id="d2-title" tag="Try it · Demo 2 of 3" title="Can this vehicle go today?">
-          Pick a vehicle. Fleet OPS tells you in one line, and asks for a written reason when a vehicle is not fit to roll.
+        <DemoHead id="d2-title" tag="Try it · Demo 2 of 4" title="Can this vehicle go today?">
+          Pick a vehicle. Fleet OPS tells you in one line. Expired fitness, insurance or permit? The trip stops. Only the
+          owner can approve it, with a reason and a day limit.
         </DemoHead>
 
         <DemoFrame onReset={reset} announce={msg}>
@@ -221,13 +232,22 @@ export function DemoDispatch() {
                 <div role="alert" className="mt-4 flex items-start gap-3 rounded-xl border border-[#f0a020]/60 bg-[#fff6dd] p-3.5 text-sm text-[#6b4000]">
                   <Icon name="alert" size={18} className="mt-0.5 shrink-0" />
                   <p>
-                    <strong>{v.status === "hold" ? "This vehicle is on document hold." : "This vehicle is in the workshop."}</strong>{" "}
-                    It can still go, but only with a written reason, saved with your name and the time.
+                    <strong>This vehicle is in the workshop.</strong> It can still go, but only with a written reason,
+                    saved with your name and the time.
+                  </p>
+                </div>
+              )}
+              {v.status === "hold" && (
+                <div role="alert" className="mt-4 flex items-start gap-3 rounded-xl border border-[#d92d2d]/40 bg-[#fde4e2] p-3.5 text-sm text-[#a4191a]">
+                  <Icon name="lock" size={18} className="mt-0.5 shrink-0" />
+                  <p>
+                    <strong>Insurance expired. The trip stops.</strong> Only the owner can approve it, with a reason and a day
+                    limit.
                   </p>
                 </div>
               )}
 
-              {v.status !== "trip" && (
+              {(v.status === "available" || guarded) && (
                 <div className="mt-4 grid gap-3">
                   <div>
                     <label htmlFor="d2-driver" className="eyebrow mb-1.5 block text-ink/70">
@@ -254,7 +274,7 @@ export function DemoDispatch() {
                         rows={3}
                         value={reason}
                         onChange={(e) => setReason(e.target.value)}
-                        placeholder="e.g. Container is already gated in at the port, renewal done by evening."
+                        placeholder="e.g. Brake job is done. Only the job card is still open."
                         className={inputCls}
                       />
                     </div>
@@ -262,22 +282,24 @@ export function DemoDispatch() {
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={save}
-                disabled={!canSave}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-paper transition-colors duration-200 enabled:hover:bg-brand disabled:cursor-not-allowed disabled:bg-ink/15 disabled:text-ink/60"
-              >
-                {v.status === "trip" ? <Icon name="lock" size={17} /> : <Icon name="check" size={17} />}
-                {guarded ? "Dispatch anyway" : "Save trip"}
-              </button>
+              {v.status !== "hold" && (
+                <button
+                  type="button"
+                  onClick={save}
+                  disabled={!canSave}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-paper transition-colors duration-200 enabled:hover:bg-brand disabled:cursor-not-allowed disabled:bg-ink/15 disabled:text-ink/60"
+                >
+                  {v.status === "trip" ? <Icon name="lock" size={17} /> : <Icon name="check" size={17} />}
+                  {guarded ? "Dispatch anyway" : "Save trip"}
+                </button>
+              )}
               {v.status === "trip" && <p className="mt-2 text-center text-xs text-ink/65">Save is disabled while the vehicle is out.</p>}
               {guarded && !reason.trim() && <p className="mt-2 text-center text-xs text-ink/65">Save stays disabled until a reason is typed.</p>}
 
               {v.status === "hold" && (
                 <div className="mt-5 border-t border-ink/10 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="font-display text-lg font-bold">Take off hold</p>
+                    <p className="font-display text-lg font-bold">Approve a trip anyway</p>
                     <div role="radiogroup" aria-label="Role" className="inline-flex rounded-full bg-ink/8 p-1">
                       {(["incharge", "owner"] as Role[]).map((r) => (
                         <button
@@ -287,7 +309,7 @@ export function DemoDispatch() {
                           aria-checked={role === r}
                           onClick={() => {
                             setRole(r);
-                            setMsg(r === "owner" ? "Role: Owner. Override and release is available." : "Role: In-charge. Renew the expired document before releasing.");
+                            setMsg(r === "owner" ? "Role: Owner. Approval with a reason and a day limit is available." : "Role: In-charge. Only the owner can approve a trip on an expired paper.");
                           }}
                           className={cn(
                             "rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200",
@@ -302,13 +324,13 @@ export function DemoDispatch() {
                   {role === "incharge" ? (
                     <p className="mt-3 flex items-start gap-3 rounded-xl bg-white p-3.5 text-sm text-ink/80">
                       <Icon name="file" size={18} className="mt-0.5 shrink-0 text-ink/60" />
-                      Renew the expired document before releasing this vehicle from hold.
+                      Only the owner can approve a trip on an expired paper. Renew the paper, or ask the owner.
                     </p>
                   ) : (
                     <div className="mt-3 grid gap-3">
                       <div>
                         <label htmlFor="d2-release" className="eyebrow mb-1.5 block text-ink/70">
-                          Reason for the override <span className="text-[#a4191a]">Required</span>
+                          Reason for the approval <span className="text-[#a4191a]">Required</span>
                         </label>
                         <textarea
                           id="d2-release"
@@ -319,6 +341,18 @@ export function DemoDispatch() {
                           className={inputCls}
                         />
                       </div>
+                      <div>
+                        <label htmlFor="d2-days" className="eyebrow mb-1.5 block text-ink/70">
+                          Day limit
+                        </label>
+                        <select id="d2-days" value={days} onChange={(e) => setDays(Number(e.target.value))} className={inputCls}>
+                          {DAY_LIMITS.map((n) => (
+                            <option key={n} value={n}>
+                              {n} day{n === 1 ? "" : "s"}, till {fmtDate(demoDate(n - 1))}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                       <button
                         type="button"
                         onClick={release}
@@ -326,7 +360,7 @@ export function DemoDispatch() {
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-ink px-6 py-3 text-[15px] font-semibold transition-colors duration-200 enabled:hover:bg-ink enabled:hover:text-paper disabled:cursor-not-allowed disabled:border-ink/20 disabled:text-ink/55"
                       >
                         <Icon name="key" size={17} />
-                        Override and release
+                        Approve for {days} day{days === 1 ? "" : "s"}
                       </button>
                     </div>
                   )}
@@ -339,7 +373,7 @@ export function DemoDispatch() {
             <p className="eyebrow mb-2.5 text-ink/65">Records</p>
             {records.length === 0 ? (
               <p className="rounded-2xl border border-dashed border-ink/20 px-4 py-4 text-sm text-ink/65">
-                Nothing yet. Save a trip, or dispatch a held vehicle with a reason, and the record lands here.
+                Nothing yet. Save a trip, or approve a held vehicle as the owner, and the record lands here.
               </p>
             ) : (
               <ol className="grid gap-2">

@@ -1,21 +1,25 @@
 # Fleet OPS
 
-> Fleet OPS is compliance and maintenance software for fleet operators managing lorries, trailers, and buses.
+> Fleet OPS is fleet management software for transport companies running lorries, trailers, and buses.
 
 ## Product
 
-- Track vehicle papers: fitness certificate, insurance, Pollution Under Control (PUC), permit, registration certificate (RC), and road tax.
-- View paper status and lead-time reminders, and record document holds and overrides with a reason and responsible person.
-- Manage trip records, fuel, driver accounts, maintenance, and tyres.
-- Review cost per kilometre and trip accounts; export reports as CSV or PDF and import vehicle data from Excel.
+- Track vehicle papers: fitness certificate, insurance, Pollution Under Control (PUC), permit, national permit, registration certificate (RC), road tax, and driver licence. Warning days are set per paper.
+- Paper alerts by email every morning at 8 am, and by WhatsApp. Owner report by email every Monday at 8 am with profit, unbilled trips, expiring papers, workshop and odd diesel fills. An expired fitness, insurance or permit stops the trip until the owner approves it, with a reason and a day limit. Each company chooses which papers stop a trip.
+- Manage trips, trip profit and cost per km, diesel mileage checks, driver attendance and pay, service reminders, and tyres.
+- Tally export and 14 ready reports in Excel or PDF. VAHAN RC check, e-challan check, and FASTag statement import. Vehicles are loaded from your Excel sheet.
 - Role-based views are described for owners, transport in-charges, and accountants.
-- Access the product at https://app.fleetops.in/.
+- Access the product at https://uat.fleetops.in/.
+
+## Coming soon
+
+- GST invoice.
 
 ## Limits
 
 - Fleet OPS does not provide GPS or live vehicle tracking, driver monitoring, a driver app, bus ticketing, government filing, or a full accounting package.
 - Fleet OPS costs ₹499 per truck each month, excluding GST.
-- A one-time vehicle onboarding charge also applies.
+- One-time onboarding is ₹3,999 per vehicle, down from ₹4,999 for a limited time.
 
 ## Contact
 

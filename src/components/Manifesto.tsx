@@ -57,7 +57,7 @@ export function Manifesto() {
         <div className="marquee-track slow flex font-display text-[clamp(5rem,16vw,14rem)] font-extrabold leading-none tracking-tighter text-outline [--outline:rgba(11,15,13,0.13)]">
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k} className="pr-10">
-              FITNESS · INSURANCE · PUC · PERMIT · RC · ROAD TAX ·
+              FITNESS · INSURANCE · PUC · PERMIT · NATIONAL PERMIT · RC · ROAD TAX · LICENCE ·
             </span>
           ))}
         </div>

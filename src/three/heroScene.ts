@@ -34,11 +34,11 @@ interface Doc {
 
 const DOCS: Doc[] = [
   { form: "FORM 38", title: ["Fitness", "Certificate"], code: "PAPER-DOC-FIT-01", color: "#087a4d", valid: "03/27" },
-  { form: "COMMERCIAL VEHICLE", title: ["Insurance", "Policy"], code: "PAPER-DOC-INS-01", color: "#3a45a8", valid: "11/26" },
+  { form: "COMMERCIAL VEHICLE", title: ["Insurance", "Policy"], code: "PAPER-DOC-INS-01", color: "#3a45a8", valid: "11/27" },
   { form: "EMISSION TEST", title: ["Pollution", "Under Control"], code: "PAPER-DOC-PUC-01", color: "#5d7a14", valid: "04/27" },
-  { form: "GOODS CARRIAGE", title: ["National", "Permit"], code: "PAPER-DOC-PER-01", color: "#a2501a", valid: "08/27" },
+  { form: "GOODS CARRIAGE", title: ["Goods", "Permit"], code: "PAPER-DOC-PER-01", color: "#a2501a", valid: "08/27" },
   { form: "FORM 23", title: ["Registration", "Certificate"], code: "PAPER-DOC-RC-01", color: "#37465a", valid: "01/31" },
-  { form: "STATE TRANSPORT", title: ["Road Tax", "Receipt"], code: "PAPER-DOC-TAX-01", color: "#7b2f66", valid: "12/26" },
+  { form: "STATE TRANSPORT", title: ["Road Tax", "Receipt"], code: "PAPER-DOC-TAX-01", color: "#7b2f66", valid: "06/27" },
 ];
 
 const SLOTS = [

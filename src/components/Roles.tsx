@@ -24,7 +24,7 @@ export function Roles() {
               role.featured ? 'bg-ink text-paper' : 'bg-white ring-1 ring-ink/8 hover:shadow-[0_24px_48px_-28px_rgb(21_21_21/0.35)]'
             }`}
           >
-            <span className={`eyebrow ${role.featured ? 'text-lime' : 'text-ink/45'}`}>0{i + 1}</span>
+            <span className={`eyebrow ${role.featured ? 'text-lime' : 'text-ink/65'}`}>0{i + 1}</span>
             <h3 className="display mt-8 text-[1.5rem] md:text-[1.75rem]">{role.name}</h3>
             <ul className={`mt-6 space-y-2.5 border-t pt-5 ${role.featured ? 'border-cream/15' : 'border-ink/10'}`}>
               {role.lines.map((l) => (
