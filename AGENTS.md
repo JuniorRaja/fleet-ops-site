@@ -10,3 +10,4 @@
 - Develop: `npm run dev`
 - Build: `npm run build`
 - Preview: `npm run preview`
+- Check ad blockers vs analytics: `npm install --no-save @ghostery/adblocker && npm run check:adblock`

@@ -20,8 +20,16 @@ export const EXAMPLE_TRIP = {
 /** A fill is odd when mileage drops more than 15% below the usual. */
 export const ODD_FILL_SHARE = 0.85;
 
-export const inr = (n: number, digits = 0) =>
-  "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+/** One formatter per decimal count: toLocaleString builds a new one on every call, which is slow on phones. */
+const formats = new Map<number, Intl.NumberFormat>();
+export const inr = (n: number, digits = 0) => {
+  let f = formats.get(digits);
+  if (!f) {
+    f = new Intl.NumberFormat("en-IN", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    formats.set(digits, f);
+  }
+  return "₹" + f.format(n);
+};
 
 export function tripMoney(litres: number) {
   const t = EXAMPLE_TRIP;

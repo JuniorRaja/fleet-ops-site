@@ -14,7 +14,8 @@
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
+  /* Only the currency glyphs (₹ and friends), cut from the latin-ext file: 9 KB instead of 85 KB. */
+  src: url("./assets/fonts/inter-currency-wght-normal.woff2") format("woff2");
   unicode-range: U+20A0-20AB, U+20AD-20C0, U+2113;
 }
 @font-face {

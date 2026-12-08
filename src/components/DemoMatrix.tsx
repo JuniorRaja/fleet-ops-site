@@ -2,10 +2,14 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { DemoFrame, DemoHead } from "@/components/ui/DemoFrame";
 import { STATUS_META, StatusChip, StatusDot } from "@/components/ui/StatusDot";
-import { Flip } from "@/lib/gsap";
+import { Flip } from "gsap/Flip";
+import { gsap } from "@/lib/gsap";
 import { useMotion } from "@/lib/motion";
 import { DEMO_ORDER, DOC_META, VEHICLES, describe, fmtShort, statusOf, type AnyDocId, type Status, type Vehicle } from "@/lib/fleet";
 import { cn } from "@/utils/cn";
+
+// Flip is only used here, on the demo page, so it stays out of the home page bundle.
+gsap.registerPlugin(Flip);
 
 type Filter = "all" | "expired" | "expiring" | "pending";
 

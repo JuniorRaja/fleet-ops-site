@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { MotionProvider, useMotion } from "@/lib/motion";
 import { useSectionViews } from "@/lib/analytics";
 import { gsap, ScrollTrigger, smooth } from "@/lib/gsap";
@@ -25,20 +25,29 @@ import { MobileCTA } from "@/components/MobileCTA";
 function useSmoothScroll(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+    // Loaded on demand: phones and reduced-motion visitors never download it.
+    let disposed = false;
+    let lenis: Lenis | null = null;
+    const tick = (time: number) => lenis?.raf(time * 1000);
+    import("lenis").then(({ default: LenisClass }) => {
+      if (disposed) return;
+      lenis = new LenisClass({
+        duration: 1.1,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      smooth.lenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
     });
-    smooth.lenis = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
     return () => {
+      disposed = true;
+      if (!lenis) return;
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
+      lenis = null;
       smooth.lenis = null;
     };
   }, [enabled]);

@@ -1,9 +1,8 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Flip } from "gsap/Flip";
 import type Lenis from "lenis";
 
-gsap.registerPlugin(ScrollTrigger, Flip);
+gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** Holds the Lenis instance while smooth scroll is active (desktop + motion on). */
@@ -25,4 +24,4 @@ export function scrollToId(id: string, offset = -72) {
   }
 }
 
-export { gsap, ScrollTrigger, Flip };
+export { gsap, ScrollTrigger };

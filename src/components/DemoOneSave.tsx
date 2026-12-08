@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from "react";
 import { track } from "@/lib/analytics";
+import { inr } from "@/lib/exampleTrip";
 import { DemoFrame, DemoHead } from "@/components/ui/DemoFrame";
 import { Icon, type IconName } from "@/components/ui/Icons";
 import { cn } from "@/utils/cn";
@@ -34,7 +35,6 @@ const num = (s: string) => {
   const n = Number.parseFloat(s);
   return Number.isFinite(n) ? n : 0;
 };
-const inr = (n: number, d = 0) => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d });
 
 const inputCls =
   "w-full rounded-xl border border-ink/20 bg-white px-3.5 py-3 text-[15px] placeholder:text-ink/45 focus:border-ink disabled:bg-ink/5 disabled:text-ink/70";
